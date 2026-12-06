@@ -1,0 +1,121 @@
+import Link from "next/link";
+import { getDict, makeT, href, basePath, type Locale } from "@/lib/i18n";
+import { pageMeta } from "@/lib/meta";
+import { heroSvg } from "@/components/heroSvg";
+import { typeSvgs } from "@/components/typeSvgs";
+import { benefitSvgs } from "@/components/benefitSvgs";
+import QuickStart from "@/components/QuickStart";
+import LeadForm from "@/components/LeadForm";
+import MobileCta from "@/components/MobileCta";
+import { Compare, FaqList, OfferSection } from "@/components/Blocks";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  return pageMeta(locale, "meta.home");
+}
+
+export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
+  const { locale } = await params;
+  const dict = getDict(locale);
+  const t = makeT(dict);
+  const steps = [1, 2, 3, 4];
+
+  return (
+    <>
+      <section className="hero2">
+        <div className="wrap hero2-grid">
+          <div className="hero2-copy">
+            <span className="pill"><span className="pill-dot" />{t("hero.kicker")}</span>
+            <h1>{t("hero.title2")}</h1>
+            <p className="lead">{t("hero.lead")}</p>
+            <QuickStart locale={locale} dict={dict} />
+            <ul className="ticks">
+              <li>{t("hero.c1")}</li><li>{t("hero.c2")}</li><li>{t("hero.c3")}</li>
+            </ul>
+          </div>
+          <div className="hero2-art" role="img" aria-label={t("hero.alt")}>
+            <div dangerouslySetInnerHTML={{ __html: heroSvg }} />
+            <div className="float-card fc1">
+              <div className="fc-head"><img src={`${basePath}/favicon.svg`} alt="" width={28} height={28} /><div><b>{t("fc.title")}</b><span>{t("fc.sub")}</span></div></div>
+              <ul><li>{t("fc.l1")}</li><li>{t("fc.l2")}</li><li>{t("fc.l3")}</li></ul>
+            </div>
+            <div className="float-card fc2"><span className="fc-big">{t("facts.1b")}</span><span>{t("facts.1")}</span></div>
+          </div>
+        </div>
+        <div className="wrap">
+          <dl className="stats">
+            {[1, 2, 3, 4].map((i) => <div key={i}><dt>{t(`facts.${i}b`)}</dt><dd>{t(`facts.${i}`)}</dd></div>)}
+          </dl>
+          <p className="note stats-note">{t("facts.note")}</p>
+        </div>
+      </section>
+
+      <section className="band" id="how">
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="kicker">{t("how.kicker")}</span>
+            <h2>{t("how.title")}</h2>
+            <p className="lead">{t("how.lead")}</p>
+          </div>
+          <ol className="flow">
+            {steps.map((i) => (
+              <li key={i}><span className="fnum">{i}</span><span className="fwhen">{t(`how.s${i}w`)}</span><h3>{t(`how.s${i}t`)}</h3><p>{t(`how.s${i}`)}</p></li>
+            ))}
+          </ol>
+          <p style={{ marginTop: 36 }}><Link className="link-arrow" href={href(locale, "how-it-works")}>{t("how.more")}</Link></p>
+        </div>
+      </section>
+
+      <section className="band mist">
+        <div className="wrap">
+          <div className="sec-head">
+            <span className="kicker">{t("why.kicker")}</span>
+            <h2>{t("why.title")}</h2>
+            <p className="lead">{t("why.lead")}</p>
+          </div>
+          <Compare dict={dict} />
+        </div>
+      </section>
+
+      <section className="band">
+        <div className="wrap">
+          <div className="sec-head"><span className="kicker">{t("ben.kicker")}</span><h2>{t("ben.title")}</h2></div>
+          <div className="grid-3">
+            {[1, 2, 3].map((i) => (
+              <div className="card" key={i}>
+                <div className="ico" dangerouslySetInnerHTML={{ __html: benefitSvgs[i - 1] }} />
+                <h3>{t(`ben.${i}t`)}</h3><p>{t(`ben.${i}`)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="band mist" id="types">
+        <div className="wrap">
+          <div className="sec-head"><span className="kicker">{t("types.kicker")}</span><h2>{t("types.title")}</h2></div>
+          <div className="grid-4">
+            {[1, 2, 3, 4].map((i) => (
+              <div className="card type" key={i}>
+                <div dangerouslySetInnerHTML={{ __html: typeSvgs[i - 1] }} />
+                <h3>{t(`types.${i}t`)}</h3><p>{t(`types.${i}`)}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <OfferSection dict={dict}><LeadForm locale={locale} dict={dict} /></OfferSection>
+
+      <section className="band">
+        <div className="wrap">
+          <div className="sec-head"><span className="kicker">{t("faq.kicker")}</span><h2>{t("faq.title")}</h2></div>
+          <FaqList dict={dict} n={4} />
+          <p style={{ marginTop: 28 }}><Link className="link-arrow" href={href(locale, "faq")}>{t("faq.all")}</Link></p>
+        </div>
+      </section>
+
+      <MobileCta to="#offer" label={t("mcta")} />
+    </>
+  );
+}
