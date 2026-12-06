@@ -27,6 +27,12 @@ export default function QuickStart({ locale, dict }: { locale: Locale; dict: Dic
 
   return (
     <form className="quick" onSubmit={go} noValidate aria-label={t("quick.go")}>
+      <div className="quick-head">
+        <b>{t("quick.title")}</b>
+        <ul className="chips-trust">
+          <li>{t("hero.c1")}</li><li>{t("hero.c2")}</li><li>{t("hero.c3")}</li>
+        </ul>
+      </div>
       <div className="quick-row">
         <label className="qf"><span>{t("form.type")}</span>
           <select name="type" value={type} onChange={(e) => setType(e.target.value)}>
