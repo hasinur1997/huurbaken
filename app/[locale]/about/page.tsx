@@ -1,7 +1,8 @@
-import { getDict, makeT, href, basePath, type Locale } from "@/lib/i18n";
+import { getDict, makeT, href, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { PageHead, CtaBand } from "@/components/Blocks";
 import MobileCta from "@/components/MobileCta";
+import { heroSvg } from "@/components/heroSvg";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -18,9 +19,7 @@ export default async function About({ params }: { params: Promise<{ locale: Loca
       <section className="band">
         <div className="wrap grid-2">
           <div><h2>{t("page.about.h1")}</h2><p className="lead">{t("page.about.p1")}</p></div>
-          <div className="card" style={{ display: "grid", placeItems: "center", padding: 48, background: "var(--ink)" }}>
-            <img src={`${basePath}/favicon.svg`} alt="" width={160} height={160} />
-          </div>
+          <div className="about-art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: heroSvg }} />
         </div>
       </section>
       <section className="band mist">
