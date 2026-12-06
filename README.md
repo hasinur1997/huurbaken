@@ -6,8 +6,8 @@ Built for the Marstark 24-Hour Build Challenge.
 
 ## Live site and repository
 
-- Live: _add HTTPS link after deploy_
-- Repository: _add Git link_
+- Live: https://huurbaken-xi.vercel.app
+- Repository: https://github.com/hasinur1997/huurbaken
 
 ## Tech stack
 
@@ -75,14 +75,13 @@ npm run build      # static site in out/
 
 ## Deploy
 
-- **Vercel / Netlify / Cloudflare Pages:** import the repository; build command `npm run build`, output directory `out`.
-- **GitHub Pages:** the included workflow (`.github/workflows/deploy.yml`) builds and publishes on every push to `main`. Set Settings > Pages > Source to "GitHub Actions".
+Deployed on **Vercel** (Next.js preset; every push to `main` redeploys). Because the build is a static export, it also runs on Netlify, Cloudflare Pages or GitHub Pages: build command `npm run build`, output directory `out`.
 
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_FORM_ENDPOINT` | Optional. URL that receives leads as JSON |
 | `NEXT_PUBLIC_SITE_URL` | Optional. Public URL, used for canonical and hreflang links |
-| `NEXT_PUBLIC_BASE_PATH` | Set automatically by the GitHub Pages workflow |
+| `NEXT_PUBLIC_BASE_PATH` | Only for hosting under a sub-path, e.g. a GitHub Pages project site |
 
 ## Note
 
