@@ -14,7 +14,7 @@ Built for the Marstark 24-Hour Build Challenge.
 - **Next.js 16** (App Router) with **TypeScript** and React 19
 - Static export (`output: "export"`): the build is plain HTML/CSS/JS in `out/`, hostable anywhere over HTTPS
 - No UI framework; hand-written CSS in `app/globals.css`
-- All illustrations are inline SVG drawn for this project
+- Illustrations are inline SVG drawn for this project; the hero photo is a free Unsplash photo ("Canal houses in Amsterdam" by Matheo JBT), credited on the page
 
 ## What is included
 
@@ -64,6 +64,27 @@ Why: deep blue reads as trustworthy and financial, which owners need when sellin
 - **Inter** (400, 500, 600, 700) — body text and UI
 
 Both are free on Google Fonts.
+
+## Code structure
+
+| Path | Responsibility |
+| --- | --- |
+| `app/[locale]/…` | One file per page; server components that only compose blocks |
+| `components/` | UI pieces (header, footer, lead form, quick start, shared blocks) |
+| `lib/leads/schema.ts` | Lead form fields, options (stable ids), steps and validation rules. Pure TypeScript, unit-tested |
+| `lib/leads/sinks.ts` | Where a lead goes. `LeadSink` interface with an HTTPS sink and a local demo sink; add a CRM by adding one class |
+| `lib/i18n.ts`, `messages/*.json` | Locales, typed translation keys, page list used by navigation |
+| `tests/` | Unit tests (`node:test`) for validation, sanitising and sink selection |
+| `scripts/check-i18n.mjs` | Fails the build if Dutch and English keys or placeholders drift apart |
+| `vercel.json` | Security headers (CSP, HSTS, nosniff, frame and permission policies) and asset caching |
+
+## Quality checks
+
+```
+npm run typecheck   # TypeScript strict mode
+npm test            # unit tests
+npm run check       # all of the above + translation parity
+```
 
 ## Run locally
 
