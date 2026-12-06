@@ -7,7 +7,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { getDict, isLocale, locales, basePath } from "@/lib/i18n";
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#13294B" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1B2A41" };
 export const dynamicParams = false;
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
