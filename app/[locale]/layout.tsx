@@ -5,6 +5,7 @@ import type { Viewport } from "next";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import Motion from "@/components/Motion";
 import { getDict, isLocale, locales, basePath } from "@/lib/i18n";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1B2A41" };
@@ -28,6 +29,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <Header locale={locale} dict={dict} />
         <main id="main">{children}</main>
         <Footer locale={locale} dict={dict} />
+        <Motion />
       </body>
     </html>
   );
