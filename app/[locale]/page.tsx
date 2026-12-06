@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { getDict, makeT, href, basePath, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
-import { heroSvg } from "@/components/heroSvg";
 import { typeSvgs } from "@/components/typeSvgs";
 import { benefitSvgs } from "@/components/benefitSvgs";
 import QuickStart from "@/components/QuickStart";
@@ -33,8 +32,19 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
               <li>{t("hero.c1")}</li><li>{t("hero.c2")}</li><li>{t("hero.c3")}</li>
             </ul>
           </div>
-          <div className="hero2-art" role="img" aria-label={t("hero.alt")}>
-            <div dangerouslySetInnerHTML={{ __html: heroSvg }} />
+          <div className="hero2-art">
+            <div className="hero-photo">
+              <img
+                src="https://images.unsplash.com/photo-1583295125721-766a0088cd3f?auto=format&fit=crop&crop=entropy&q=80&ar=4:5&w=900"
+                srcSet="https://images.unsplash.com/photo-1583295125721-766a0088cd3f?auto=format&fit=crop&crop=entropy&q=80&ar=4:5&w=600 600w, https://images.unsplash.com/photo-1583295125721-766a0088cd3f?auto=format&fit=crop&crop=entropy&q=80&ar=4:5&w=900 900w, https://images.unsplash.com/photo-1583295125721-766a0088cd3f?auto=format&fit=crop&crop=entropy&q=80&ar=4:5&w=1200 1200w"
+                sizes="(max-width: 900px) 92vw, 520px"
+                width={900}
+                height={1125}
+                alt=""
+                fetchPriority="high"
+              />
+              <a className="photo-credit" href="https://unsplash.com/photos/canal-houses-in-amsterdam-3vQXi_i0P4w" target="_blank" rel="noopener noreferrer">Photo: Matheo JBT / Unsplash</a>
+            </div>
             <div className="float-card fc1">
               <div className="fc-head"><img src={`${basePath}/favicon.svg`} alt="" width={28} height={28} /><div><b>{t("fc.title")}</b><span>{t("fc.sub")}</span></div></div>
               <ul><li>{t("fc.l1")}</li><li>{t("fc.l2")}</li><li>{t("fc.l3")}</li></ul>
