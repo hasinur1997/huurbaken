@@ -249,5 +249,6 @@
   "calc.f3t": "Huuropbrengst",
   "calc.f3": "De huidige huren en hoe die zich verhouden tot de markt.",
   "calc.f4t": "Huurcontracten",
-  "calc.f4": "Looptijd, indexering en afspraken die al met huurders gemaakt zijn."
+  "calc.f4": "Looptijd, indexering en afspraken die al met huurders gemaakt zijn.",
+  "form.sendError": "Versturen is niet gelukt. Controleer uw verbinding en probeer het opnieuw."
 }

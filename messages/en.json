@@ -249,5 +249,6 @@
   "calc.f3t": "Rental income",
   "calc.f3": "Current rents and how they compare to the market.",
   "calc.f4t": "Tenancy agreements",
-  "calc.f4": "Contract length, rent indexation and any arrangements already made with tenants."
+  "calc.f4": "Contract length, rent indexation and any arrangements already made with tenants.",
+  "form.sendError": "Sending failed. Please check your connection and try again."
 }
