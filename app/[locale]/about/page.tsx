@@ -1,6 +1,7 @@
 import { getDict, makeT, href, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
-import { PageHead, CtaBand } from "@/components/Blocks";
+import Link from "next/link";
+import { CtaBand } from "@/components/Blocks";
 import MobileCta from "@/components/MobileCta";
 import { heroSvg } from "@/components/heroSvg";
 
@@ -15,10 +16,16 @@ export default async function About({ params }: { params: Promise<{ locale: Loca
   const t = makeT(dict);
   return (
     <>
-      <PageHead locale={locale} dict={dict} crumb="nav.about" title="nav.about" lead="page.about.lead" />
-      <section className="band">
-        <div className="wrap grid-2">
-          <div><h2>{t("page.about.h1")}</h2><p className="lead">{t("page.about.p1")}</p></div>
+      <section className="contact-hero about-hero page-head">
+        <div className="wrap about-grid">
+          <div className="contact-copy">
+            <p className="crumbs"><Link href={href(locale)}>{t("crumb.home")}</Link> / <span>{t("nav.about")}</span></p>
+            <span className="pill"><span className="pill-dot" />{t("nav.about")}</span>
+            <h1>{t("page.about.h1")}</h1>
+            <p className="lead">{t("page.about.lead")}</p>
+            <p>{t("page.about.p1")}</p>
+            <p><Link className="btn btn-primary" href={href(locale, "contact", "#offer")}>{t("nav.cta")}</Link></p>
+          </div>
           <div className="about-art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: heroSvg }} />
         </div>
       </section>
