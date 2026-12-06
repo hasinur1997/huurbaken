@@ -49,14 +49,15 @@ The mark is a gabled house whose window is a beacon light. *Huur* means rent; a 
 
 | Name | Hex | Use |
 | --- | --- | --- |
-| Ink blue | `#13294B` | Primary: logo, headings, dark sections |
-| Beacon yellow | `#F5B700` | Accent: buttons, highlights, the light in the logo |
-| Deep beacon | `#C98F00` | Accent text on white (passes contrast for large text), "baken" in the wordmark |
-| Sky mist | `#E9EFF7` | Soft section backgrounds |
-| Slate | `#4A5872` | Body text |
-| Night | `#0D1E38` | Footer |
+| Navy | `#1B2A41` | Primary: logo, headings, dark sections |
+| Dutch brick | `#C0583A` | Brand accent: logo light, highlights, icons |
+| Deep brick | `#B04E31` | Buttons (white text passes WCAG AA, 5.3:1) |
+| Brick text | `#9C3F26` | Small accent text on light backgrounds |
+| Warm sand | `#F3EEE7` | Soft section backgrounds |
+| Slate | `#46536B` | Body text |
+| Night | `#141F31` | Footer |
 
-Why: deep blue reads as trustworthy and financial, which owners need when selling a property. The warm beacon yellow adds approachability and points the eye to the call to action.
+Why: navy reads as trustworthy and financial, which owners need when selling a property. The brick red comes from the facades of Dutch canal houses, so the brand feels local and warm rather than corporate.
 
 ### Fonts
 
