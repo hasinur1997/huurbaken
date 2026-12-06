@@ -21,22 +21,27 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
 
   return (
     <>
-      <section className="hero2">
+      <section className="hero2 hero-dark">
         <div className="wrap hero2-grid">
           <div className="hero2-copy">
             <span className="pill"><span className="pill-dot" />{t("hero.kicker")}</span>
             <h1>{t("hero.title2")}</h1>
             <p className="lead">{t("hero.lead")}</p>
-            <QuickStart locale={locale} dict={dict} />
+            <div className="hero-ctas">
+              <Link className="btn btn-primary" href={href(locale, "contact", "#offer")}>{t("nav.cta")}
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              </Link>
+              <Link className="btn btn-light" href={href(locale, "how-it-works")}>{t("hero.how")}</Link>
+            </div>
           </div>
           <div className="hero2-art">
             <div className="hero-photo">
               <img
-                src="https://images.unsplash.com/photo-1583295125721-766a0088cd3f?auto=format&fit=crop&crop=entropy&q=80&ar=4:5&w=900"
-                srcSet="https://images.unsplash.com/photo-1583295125721-766a0088cd3f?auto=format&fit=crop&crop=entropy&q=80&ar=4:5&w=600 600w, https://images.unsplash.com/photo-1583295125721-766a0088cd3f?auto=format&fit=crop&crop=entropy&q=80&ar=4:5&w=900 900w, https://images.unsplash.com/photo-1583295125721-766a0088cd3f?auto=format&fit=crop&crop=entropy&q=80&ar=4:5&w=1200 1200w"
+                src="https://images.unsplash.com/photo-1583295125721-766a0088cd3f?auto=format&fit=crop&crop=entropy&q=80&ar=5:4&w=900"
+                srcSet="https://images.unsplash.com/photo-1583295125721-766a0088cd3f?auto=format&fit=crop&crop=entropy&q=80&ar=5:4&w=600 600w, https://images.unsplash.com/photo-1583295125721-766a0088cd3f?auto=format&fit=crop&crop=entropy&q=80&ar=5:4&w=900 900w, https://images.unsplash.com/photo-1583295125721-766a0088cd3f?auto=format&fit=crop&crop=entropy&q=80&ar=5:4&w=1200 1200w"
                 sizes="(max-width: 900px) 92vw, 520px"
                 width={900}
-                height={1125}
+                height={720}
                 alt=""
                 fetchPriority="high"
               />
@@ -47,6 +52,9 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
             </div>
           </div>
         </div>
+        <div className="wrap hero-search"><QuickStart locale={locale} dict={dict} /></div>
+      </section>
+      <section className="stats-band">
         <div className="wrap">
           <dl className="stats">
             {[1, 2, 3, 4].map((i) => <div key={i}><dt>{t(`facts.${i}b`)}</dt><dd>{t(`facts.${i}`)}</dd></div>)}
