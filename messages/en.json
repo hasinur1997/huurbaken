@@ -16,7 +16,7 @@
   "nav.menu": "Menu",
   "nav.lang": "Choose language",
   "hero.title2": "Sell your rented home. Your tenants simply stay.",
-  "quick.zipph": "e.g. 10115",
+  "quick.zipph": "10115",
   "quick.go": "Start my request",
   "quick.note": "Free and without obligation. Takes about 2 minutes.",
   "fc.title": "Written offer",
@@ -238,5 +238,16 @@
   "foot.contact": "Contact",
   "foot.rights": "© 2026 Huurbaken. A fictional company, created as a design assignment.",
   "foot.privacy": "Privacy",
-  "crumb.home": "Home"
+  "crumb.home": "Home",
+  "calc.kicker": "A transparent offer",
+  "calc.title": "How we calculate your offer",
+  "calc.lead": "No secret formula. We look at four things, and our written offer explains how each one affects the price.",
+  "calc.f1t": "Location",
+  "calc.f1": "The neighbourhood, transport links and demand for rental homes nearby.",
+  "calc.f2t": "Condition",
+  "calc.f2": "Any maintenance needed is reflected in the offer. You don't have to renovate.",
+  "calc.f3t": "Rental income",
+  "calc.f3": "Current rents and how they compare to the market.",
+  "calc.f4t": "Tenancy agreements",
+  "calc.f4": "Contract length, rent indexation and any arrangements already made with tenants."
 }

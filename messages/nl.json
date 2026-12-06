@@ -16,7 +16,7 @@
   "nav.menu": "Menu",
   "nav.lang": "Taal kiezen",
   "hero.title2": "Verkoop uw verhuurde woning. Uw huurders blijven gewoon wonen.",
-  "quick.zipph": "bijv. 1011 AB",
+  "quick.zipph": "1011 AB",
   "quick.go": "Start mijn aanvraag",
   "quick.note": "Gratis en vrijblijvend. Duurt ongeveer 2 minuten.",
   "fc.title": "Schriftelijk bod",
@@ -238,5 +238,16 @@
   "foot.contact": "Contact",
   "foot.rights": "© 2026 Huurbaken. Fictief bedrijf, gemaakt als ontwerpopdracht.",
   "foot.privacy": "Privacy",
-  "crumb.home": "Home"
+  "crumb.home": "Home",
+  "calc.kicker": "Transparant bod",
+  "calc.title": "Zo berekenen wij uw bod",
+  "calc.lead": "Geen geheime formule. Wij kijken naar vier dingen en leggen in ons schriftelijke bod per punt uit hoe het de prijs beïnvloedt.",
+  "calc.f1t": "Ligging",
+  "calc.f1": "Buurt, bereikbaarheid en vraag naar huurwoningen in de omgeving.",
+  "calc.f2t": "Staat van het pand",
+  "calc.f2": "Onderhoud dat nodig is, nemen wij mee in het bod. U hoeft niets op te knappen.",
+  "calc.f3t": "Huuropbrengst",
+  "calc.f3": "De huidige huren en hoe die zich verhouden tot de markt.",
+  "calc.f4t": "Huurcontracten",
+  "calc.f4": "Looptijd, indexering en afspraken die al met huurders gemaakt zijn."
 }
