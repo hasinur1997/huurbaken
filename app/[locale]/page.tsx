@@ -28,9 +28,6 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
             <h1>{t("hero.title2")}</h1>
             <p className="lead">{t("hero.lead")}</p>
             <QuickStart locale={locale} dict={dict} />
-            <ul className="ticks">
-              <li>{t("hero.c1")}</li><li>{t("hero.c2")}</li><li>{t("hero.c3")}</li>
-            </ul>
           </div>
           <div className="hero2-art">
             <div className="hero-photo">
@@ -47,9 +44,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
             </div>
             <div className="float-card fc1">
               <div className="fc-head"><img src={`${basePath}/favicon.svg`} alt="" width={28} height={28} /><div><b>{t("fc.title")}</b><span>{t("fc.sub")}</span></div></div>
-              <ul><li>{t("fc.l1")}</li><li>{t("fc.l2")}</li><li>{t("fc.l3")}</li></ul>
             </div>
-            <div className="float-card fc2"><span className="fc-big">{t("facts.1b")}</span><span>{t("facts.1")}</span></div>
           </div>
         </div>
         <div className="wrap">
