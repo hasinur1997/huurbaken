@@ -67,6 +67,19 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
       </section>
 
       <section className="band mist">
+        <div className="wrap calc">
+          <div className="sec-head" style={{ marginBottom: 0 }}>
+            <span className="kicker">{t("calc.kicker")}</span>
+            <h2>{t("calc.title")}</h2>
+            <p className="lead">{t("calc.lead")}</p>
+          </div>
+          <ul className="factors">
+            {[1, 2, 3, 4].map((i) => <li key={i}><b>{t(`calc.f${i}t`)}</b><p>{t(`calc.f${i}`)}</p></li>)}
+          </ul>
+        </div>
+      </section>
+
+      <section className="band">
         <div className="wrap">
           <div className="sec-head">
             <span className="kicker">{t("why.kicker")}</span>
@@ -77,7 +90,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
         </div>
       </section>
 
-      <section className="band">
+      <section className="band mist">
         <div className="wrap">
           <div className="sec-head"><span className="kicker">{t("ben.kicker")}</span><h2>{t("ben.title")}</h2></div>
           <div className="grid-3">
@@ -91,7 +104,7 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
         </div>
       </section>
 
-      <section className="band mist" id="types">
+      <section className="band" id="types">
         <div className="wrap">
           <div className="sec-head"><span className="kicker">{t("types.kicker")}</span><h2>{t("types.title")}</h2></div>
           <div className="grid-4">
