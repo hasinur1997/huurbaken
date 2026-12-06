@@ -2,19 +2,22 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-/* Sticky "request an offer" button on phones; hides while the lead form is on screen. */
+/* Sticky "request an offer" button on phones. Shown after the hero, hidden while the lead form
+   is on screen. IntersectionObserver instead of a scroll listener: no work on every scroll frame. */
 export default function MobileCta({ to, label }: { to: string; label: string }) {
-  const [show, setShow] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const [formVisible, setFormVisible] = useState(false);
+
   useEffect(() => {
-    const onScroll = () => {
-      const f = document.getElementById("offer");
-      const r = f?.getBoundingClientRect();
-      const atForm = !!r && r.top < window.innerHeight && r.bottom > 0;
-      setShow(window.scrollY > 520 && !atForm);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const hero = document.querySelector(".hero2, .page-head");
+    const form = document.getElementById("offer");
+    const heroObs = new IntersectionObserver(([e]) => setPastHero(!e.isIntersecting), { rootMargin: "-80px 0px 0px 0px" });
+    const formObs = new IntersectionObserver(([e]) => setFormVisible(e.isIntersecting));
+    if (hero) heroObs.observe(hero); else setPastHero(true);
+    if (form) formObs.observe(form);
+    return () => { heroObs.disconnect(); formObs.disconnect(); };
   }, []);
-  return <Link className={`btn btn-primary mcta${show ? " show" : ""}`} href={to}>{label}</Link>;
+
+  const show = pastHero && !formVisible;
+  return <Link className={`btn btn-primary mcta${show ? " show" : ""}`} href={to} aria-hidden={!show} tabIndex={show ? 0 : -1}>{label}</Link>;
 }
