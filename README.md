@@ -14,7 +14,7 @@ Built for the Marstark 24-Hour Build Challenge.
 - **Next.js 16** (App Router) with **TypeScript** and React 19
 - Static export (`output: "export"`): the build is plain HTML/CSS/JS in `out/`, hostable anywhere over HTTPS
 - No UI framework; hand-written CSS in `app/globals.css`
-- Illustrations are inline SVG drawn for this project; the hero photo is a free Unsplash photo ("Canal houses in Amsterdam" by Matheo JBT), credited on the page
+- Photos are free Unsplash photos (listed in `lib/photos.ts`); icons, the hero map and the logo are SVG drawn for this project
 
 ## What is included
 
@@ -39,7 +39,8 @@ Built for the Marstark 24-Hour Build Challenge.
 
 ### Logo
 
-- `public/logo.svg` — full logo (mark + wordmark, text outlined to paths)
+- `public/logo.svg` — full logo for light backgrounds (mark + wordmark, text outlined to paths)
+- `public/logo-white.svg` — the same logo for photo and dark backgrounds
 - `public/favicon.svg` — square icon
 - `public/favicon.ico`, `public/favicon-32.png`, `public/apple-touch-icon.png` — raster favicons
 
@@ -49,22 +50,26 @@ The mark is a gabled house whose window is a beacon light. *Huur* means rent; a 
 
 | Name | Hex | Use |
 | --- | --- | --- |
-| Navy | `#1B2A41` | Primary: logo, headings, dark sections |
-| Dutch brick | `#C0583A` | Brand accent: logo light, highlights, icons |
-| Deep brick | `#B04E31` | Buttons (white text passes WCAG AA, 5.3:1) |
-| Brick text | `#9C3F26` | Small accent text on light backgrounds |
-| Warm sand | `#F3EEE7` | Soft section backgrounds |
-| Slate | `#46536B` | Body text |
-| Night | `#141F31` | Footer |
+| Ink | `#1A1A1A` | Headings, logo, table header |
+| Beacon orange | `#F4511E` | Brand accent: logo light, title underlines, icons, large text |
+| Button orange | `#D4420F` | Buttons (white text passes WCAG AA, 4.6:1) |
+| Orange text | `#C93D0E` | Small orange text on white |
+| Grey | `#5F6368` | Body text |
+| Light grey | `#F6F6F6` | Alternate section backgrounds |
+| Blush | `#FDEEE8` | Quote band, tags, chips |
+| Finder blue | `#1E88E5` | Hero finder button |
 
-Why: navy reads as trustworthy and financial, which owners need when selling a property. The brick red comes from the facades of Dutch canal houses, so the brand feels local and warm rather than corporate.
+Why: a calm, photo-led layout with one warm accent. The orange is the beacon light from the logo; everything else stays neutral so the photos and the call to action stand out.
 
 ### Fonts
 
-- **Manrope** (700, 800) — headings and wordmark
-- **Inter** (400, 500, 600, 700) — body text and UI
+- **Inter** (400–700, variable, self-hosted) — headings, body text and UI
 
-Both are free on Google Fonts.
+Free on Google Fonts. The wordmark in the logo is outlined, so it needs no font.
+
+### Photos
+
+All photos are from [Unsplash](https://unsplash.com) (free licence) and are listed in `lib/photos.ts`.
 
 ## Code structure
 
