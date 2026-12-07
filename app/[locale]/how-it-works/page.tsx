@@ -14,8 +14,8 @@ export default async function HowItWorks({ params }: { params: Promise<{ locale:
   const t = makeT(dict);
   return (
     <>
-      <PageHead locale={locale} dict={dict} crumb="nav.how" title="how.title" lead="page.how.lead" />
-      <section className="band">
+      <PageHead locale={locale} dict={dict} crumb="nav.how" title="how.title" lead="page.how.lead" bg="poolHouse" />
+      <section className="sec">
         <div className="wrap grid-2" style={{ alignItems: "start" }}>
           <ol className="timeline">
             {[1, 2, 3, 4, 5].map((i) => (
@@ -31,9 +31,10 @@ export default async function HowItWorks({ params }: { params: Promise<{ locale:
           </div>
         </div>
       </section>
-      <section className="band mist">
+      <section className="sec grey">
         <div className="wrap">
-          <div className="sec-head"><span className="kicker">{t("why.kicker")}</span><h2>{t("why.title")}</h2><p className="lead">{t("why.lead")}</p></div>
+          <h2 className="u-title">{t("why.title")}</h2>
+          <p className="lead sec-lead">{t("why.lead")}</p>
           <Compare dict={dict} />
         </div>
       </section>
