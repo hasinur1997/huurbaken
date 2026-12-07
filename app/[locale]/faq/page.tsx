@@ -23,8 +23,8 @@ export default async function Faq({ params }: { params: Promise<{ locale: Locale
   };
   return (
     <>
-      <PageHead locale={locale} dict={dict} crumb="nav.faq" title="faq.title" lead="cta.lead" />
-      <section className="band"><div className="wrap"><FaqList dict={dict} n={8} /></div></section>
+      <PageHead locale={locale} dict={dict} crumb="nav.faq" title="faq.title" lead="cta.lead" bg="lounge" />
+      <section className="sec"><div className="wrap narrow"><FaqList dict={dict} n={8} /></div></section>
       <CtaBand locale={locale} dict={dict} />
       <MobileCta to={href(locale, "contact", "#offer")} label={t("mcta")} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
