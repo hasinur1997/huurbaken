@@ -10,7 +10,7 @@ import { usePathname } from "next/navigation";
  * - Re-runs on client-side navigation.
  */
 const REVEAL =
-  ".sec-head, .card, .flow li, .factors li, .stats > div, .compare-wrap, .compare, .faq-list details, .cta-band, .lead-form, .page-head .wrap > *, .about-art, .prose > *";
+  ".u-title, .sec-lead, .feat-img, .feat-list li, .stats > div, .prop, .flow li, .tile, .split-copy > *, .compare-wrap, .assure-row li, .lead-form, .quote-text > *, .faq details, .card, .timeline li, .cta > *, .about-art, .prose > *";
 
 function countUp(el: HTMLElement) {
   const original = el.textContent ?? "";
@@ -50,7 +50,7 @@ export default function Motion() {
     root.classList.add("motion");
 
     const els = Array.from(document.querySelectorAll<HTMLElement>(REVEAL)).filter(
-      (el) => !el.closest(".hero2") && !el.classList.contains("rv"),
+      (el) => !el.closest(".photo-hero") && !el.classList.contains("rv"),
     );
     els.forEach((el) => {
       const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
@@ -69,7 +69,6 @@ export default function Motion() {
             const dt = el.querySelector<HTMLElement>("dt");
             if (dt) countUp(dt);
           }
-          if (el.matches(".flow li:first-child")) el.parentElement?.classList.add("in");
           io.unobserve(el);
         }
       },

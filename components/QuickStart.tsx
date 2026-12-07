@@ -26,28 +26,20 @@ export default function QuickStart({ locale, dict }: { locale: Locale; dict: Dic
   };
 
   return (
-    <form className="quick" onSubmit={go} noValidate aria-label={t("quick.go")}>
-      <div className="quick-head">
-        <b>{t("quick.title")}</b>
-        <ul className="chips-trust">
-          <li>{t("hero.c1")}</li><li>{t("hero.c2")}</li><li>{t("hero.c3")}</li>
-        </ul>
-      </div>
-      <div className="quick-row">
-        <label className="qf"><span>{t("form.type")}</span>
-          <select name="type" value={type} onChange={(e) => setType(e.target.value)}>
-            {PROPERTY_TYPES.map((o) => <option key={o.id} value={o.id}>{t(o.label)}</option>)}
-          </select>
-        </label>
-        <label className="qf"><span>{t("form.zip")}</span>
-          <input name="zip" type="text" autoComplete="postal-code" maxLength={MAX_LENGTH.zip} placeholder={t("quick.zipph")} value={zip} onChange={(e) => setZip(e.target.value)} />
-        </label>
-        <button className="btn btn-primary" type="submit">
-          <span>{t("quick.go")}</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
-        </button>
-      </div>
-      <p className="quick-note">{t("quick.note")}</p>
+    <form className="finder" onSubmit={go} noValidate aria-label={t("quick.title")}>
+      <label className="finder-field">
+        <span className="sr">{t("form.type")}</span>
+        <select name="type" value={type} onChange={(e) => setType(e.target.value)}>
+          {PROPERTY_TYPES.map((o) => <option key={o.id} value={o.id}>{t(o.label)}</option>)}
+        </select>
+      </label>
+      <label className="finder-field">
+        <span className="sr">{t("form.zip")}</span>
+        <input name="zip" type="text" autoComplete="postal-code" maxLength={MAX_LENGTH.zip} placeholder={`${t("form.zip")} · ${t("quick.zipph")}`} value={zip} onChange={(e) => setZip(e.target.value)} />
+      </label>
+      <button className="finder-go" type="submit" aria-label={t("quick.go")} title={t("quick.go")}>
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      </button>
     </form>
   );
 }
