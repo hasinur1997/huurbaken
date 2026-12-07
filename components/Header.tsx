@@ -26,7 +26,8 @@ export default function Header({ locale, dict }: { locale: Locale; dict: Dict })
       <a className="skip" href="#main">{t("nav.skip")}</a>
       <div className="wrap nav">
         <Link className="brand" href={href(locale)} aria-label="Huurbaken home">
-          <img src={`${basePath}/logo.svg`} alt="Huurbaken" width={159} height={39} />
+          <img className="logo-light" src={`${basePath}/logo-white.svg`} alt="Huurbaken" width={159} height={39} />
+          <img className="logo-dark" src={`${basePath}/logo.svg`} alt="" aria-hidden="true" width={159} height={39} />
         </Link>
         <button className="burger" type="button" aria-expanded={open} aria-controls="menu" aria-label={t("nav.menu")} onClick={() => setOpen(!open)}>
           <span />
