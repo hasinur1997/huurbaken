@@ -1,5 +1,4 @@
 import "@fontsource-variable/inter";
-import "@fontsource-variable/manrope";
 import "../globals.css";
 import type { Viewport } from "next";
 import { notFound } from "next/navigation";
@@ -8,7 +7,7 @@ import Footer from "@/components/Footer";
 import Motion from "@/components/Motion";
 import { getDict, isLocale, locales, basePath } from "@/lib/i18n";
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1B2A41" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#1A1A1A" };
 export const dynamicParams = false;
 export function generateStaticParams() {
   return locales.map((locale) => ({ locale }));
