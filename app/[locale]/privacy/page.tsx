@@ -14,7 +14,7 @@ export default async function Privacy({ params }: { params: Promise<{ locale: Lo
   return (
     <>
       <PageHead locale={locale} dict={dict} crumb="foot.privacy" title="foot.privacy" lead="page.privacy.lead" />
-      <section className="band">
+      <section className="sec">
         <div className="wrap prose">
           {[1, 2, 3, 4].map((i) => <div key={i}><h2>{t(`page.privacy.h${i}`)}</h2><p>{t(`page.privacy.p${i}`)}</p></div>)}
           <p className="note">{t("page.privacy.demo")}</p>
