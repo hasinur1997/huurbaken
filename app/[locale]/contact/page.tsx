@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getDict, href, makeT, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import LeadForm from "@/components/LeadForm";
+import { photo } from "@/lib/photos";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -19,12 +20,11 @@ export default async function Contact({ params }: { params: Promise<{ locale: Lo
   const dict = getDict(locale);
   const t = makeT(dict);
   return (
-    <section className="contact-hero" id="offer">
+    <section className="contact-hero page-head photo-hero" id="offer" style={{ ["--bg" as string]: `url(${photo("sofa", 1920)})` }}>
       <div className="wrap contact-grid">
         <div className="contact-copy">
           <p className="crumbs"><Link href={href(locale)}>{t("crumb.home")}</Link> / <span>{t("nav.contact")}</span></p>
-          <span className="pill"><span className="pill-dot" />{t("form.kicker")}</span>
-          <h1>{t("form.title")}</h1>
+                    <h1>{t("form.title")}</h1>
           <p className="lead">{t("form.lead")}</p>
           <ul className="assure">
             {[1, 2, 3].map((i) => (
